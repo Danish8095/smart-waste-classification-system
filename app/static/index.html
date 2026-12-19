@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waste Classification System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>♻️ Waste Classifier</h1>
+      <p class="subtitle">Upload or capture a photo of a waste item to identify how to dispose of it.</p>
+    </header>
+
+    <section class="card upload-card">
+      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload waste image">
+        <div class="drop-zone-content">
+          <span class="upload-icon">📷</span>
+          <p class="drop-title">Drag &amp; drop an image here</p>
+          <p class="drop-hint">or choose an option below (JPEG, PNG, WebP, max 10 MB)</p>
+          <div class="button-row">
+            <label class="btn btn-primary" for="file-input">Choose File</label>
+            <label class="btn btn-secondary" for="camera-input">Take Photo</label>
+          </div>
+        </div>
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" hidden />
+        <input id="camera-input" type="file" accept="image/*" capture="environment" hidden />
+      </div>
+
+      <div id="preview-container" class="preview-container hidden">
+        <img id="preview-img" src="" alt="Uploaded waste item preview" />
+        <button id="clear-btn" class="btn btn-ghost" type="button">✕ Clear</button>
+      </div>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Classifying image...</span>
+      </div>
+
+      <div id="error-box" class="error-box hidden" role="alert"></div>
+    </section>
+
+    <section id="result-card" class="card result-card hidden">
+      <div id="low-confidence-banner" class="warning-banner hidden">
+        ⚠️ Not sure, try a clearer photo on a plain background.
+      </div>
+
+      <div class="prediction-header">
+        <div>
+          <span class="label">Predicted Class</span>
+          <h2 id="predicted-class" class="predicted-class">—</h2>
+        </div>
+        <div class="confidence-pill">
+          <span id="confidence-text">0%</span>
+        </div>
+      </div>
+
+      <div class="confidence-bar-bg">
+        <div id="confidence-bar" class="confidence-bar-fill" style="width: 0%"></div>
+      </div>
+
+      <div id="disposal-advice" class="advice-box">
+        <h3 id="advice-title">Disposal Advice</h3>
+        <p id="advice-status" class="advice-status"></p>
+        <p id="advice-text" class="advice-text"></p>
+      </div>
+
+      <div class="probabilities-section">
+        <h3>All Class Probabilities</h3>
+        <div id="probabilities-list" class="probabilities-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
